@@ -1,0 +1,389 @@
+/* Extends style.css / theme.css with the extra pieces needed for the
+   course details, checkout, and course-player pages. Same tokens,
+   same zero-radius / hairline-divider language as the homepage. */
+
+.crumb {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  margin-bottom: var(--space-3);
+}
+.crumb a {
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.crumb a:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Course details ---------- */
+.details-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--leading) clamp(24px, 4vw, 72px);
+  align-items: start;
+  padding: calc(2.5 * var(--leading)) 0 calc(1.5 * var(--leading));
+}
+.details-hero h1 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.12;
+  margin-left: -0.03em;
+}
+.details-stats {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  margin-top: var(--leading);
+}
+.details-stat b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.details-stat span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+.details-instructor {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.details-instructor b {
+  color: var(--color-text);
+}
+
+/* Buy box: styled like the pricing card on the homepage */
+.buybox {
+  background: var(--color-surface);
+  border: 2px solid var(--color-divider);
+  padding: var(--space-6);
+  position: sticky;
+  top: 96px;
+}
+.buybox .thumb {
+  height: 160px;
+  background: var(--color-neutral-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+.buybox .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.buybox .price {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 34px;
+  color: var(--color-accent);
+  margin-bottom: 2px;
+}
+.buybox .price.free {
+  color: var(--color-accent-700);
+}
+.buybox .price-sub {
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  margin-bottom: var(--space-4);
+}
+.buybox form {
+  margin: 0;
+}
+.includes {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+.includes div {
+  display: flex;
+  gap: 8px;
+}
+.includes span {
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+
+/* What you'll learn checklist */
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3) var(--space-6);
+}
+.check-list li {
+  font-size: 14.5px;
+  padding-left: 22px;
+  position: relative;
+  color: color-mix(in srgb, var(--color-text) 82%, transparent);
+}
+.check-list li::before {
+  content: "+";
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+}
+
+/* Curriculum accordion */
+.curriculum {
+  border-top: 2px solid var(--color-divider);
+}
+.curriculum-section {
+  border-bottom: 2px solid var(--color-divider);
+}
+.curriculum-head {
+  padding: var(--space-4) 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 16px;
+}
+.curriculum-head .count {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.lecture-row {
+  padding: 10px 0 10px var(--space-4);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+  border-top: 1px solid var(--color-divider);
+}
+.lecture-row .name {
+  color: var(--color-text);
+}
+.lecture-row .free-tag {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  background: var(--color-accent-100);
+  padding: 2px 7px;
+  margin-left: 8px;
+}
+
+/* ---------- Payment page ---------- */
+.pay-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(2.5 * var(--leading)) var(--edge) calc(3 * var(--leading));
+}
+.pay-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-divider);
+  padding: var(--space-6);
+}
+.pay-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-divider);
+}
+.pay-summary .name {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 16px;
+}
+.pay-summary .sub {
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+.pay-summary .amt {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 22px;
+  color: var(--color-accent);
+}
+.field {
+  margin-bottom: var(--space-4);
+}
+.field label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 2px solid var(--color-divider);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.secure-note {
+  text-align: center;
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  margin-top: var(--space-3);
+}
+
+/* ---------- Course player (learn page) ---------- */
+.learn {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: calc(100vh - 72px);
+}
+.tree {
+  background: var(--color-surface);
+  border-right: 2px solid var(--color-divider);
+  overflow-y: auto;
+}
+.tree-head {
+  padding: var(--space-4);
+  border-bottom: 2px solid var(--color-divider);
+}
+.tree-head .name {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 15px;
+}
+.tree-head .track {
+  height: 6px;
+  background: var(--color-neutral-200);
+  margin-top: var(--space-2);
+}
+.tree-head .track > div {
+  height: 100%;
+  background: var(--color-accent);
+}
+.tree-head .track-label {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+.folder-name {
+  padding: 9px var(--space-4);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  background: var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-divider);
+}
+.file {
+  padding: 10px var(--space-4) 10px calc(var(--space-4) + 14px);
+  font-size: 13.5px;
+  color: var(--color-text);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-divider);
+  border-left: 3px solid transparent;
+}
+.file:hover {
+  background: var(--color-neutral-200);
+}
+.file.active {
+  background: var(--color-accent-100);
+  border-left-color: var(--color-accent);
+  color: var(--color-accent-700);
+}
+.file .fname {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.file .ext {
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  font-size: 12px;
+}
+.file.active .ext {
+  color: var(--color-accent-600);
+}
+.file .dur {
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  flex-shrink: 0;
+}
+.file .rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.player-pane {
+  display: flex;
+  flex-direction: column;
+}
+.video-shell {
+  background: #000;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-bottom: 2px solid var(--color-divider);
+}
+.video-shell video {
+  width: 100%;
+  height: 100%;
+}
+.player-info {
+  padding: var(--space-6) clamp(24px, 3vw, 40px);
+}
+.player-info .crumb {
+  margin-bottom: var(--space-2);
+}
+.player-info h2 {
+  font-size: 22px;
+  margin-bottom: var(--space-3);
+}
+.player-info p {
+  font-size: 14.5px;
+  color: color-mix(in srgb, var(--color-text) 75%, transparent);
+  max-width: 68ch;
+}
+
+@media (max-width: 880px) {
+  .details-hero {
+    grid-template-columns: 1fr;
+  }
+  .buybox {
+    position: static;
+  }
+  .check-list {
+    grid-template-columns: 1fr;
+  }
+  .learn {
+    grid-template-columns: 1fr;
+  }
+  .tree {
+    max-height: 320px;
+  }
+}

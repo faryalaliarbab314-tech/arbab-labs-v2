@@ -1,0 +1,33 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap");
+
+:root {
+  --color-bg: #070b09;
+  --color-surface: #10160f;
+  --color-text: #eef2f0;
+  --color-accent: #22e584;
+  --color-divider: color-mix(in srgb, var(--color-text) 15%, transparent);
+  --color-neutral-100: #131a13;
+  --color-neutral-200: #1a221a;
+  --color-accent-100: #0e2016;
+  --color-accent-600: #1cc873;
+  --color-accent-700: #33cf8a;
+  --color-accent-800: #6bffc0;
+  --color-glow: rgba(34, 229, 132, 0.35);
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-heading-weight: 800;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-md: 10px;
+  --leading: 28px;
+  --half: 14px;
+  --edge: clamp(20px, 5vw, 72px);
+
+  a {
+    text-decoration: none;
+  }
+}
