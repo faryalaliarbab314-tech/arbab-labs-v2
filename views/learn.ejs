@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= course.title %> — Learn — Arbab Labs</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lms.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <div class="learn">
+      <aside class="tree" id="tree">
+        <div class="tree-head">
+          <div class="name"><%= course.title %></div>
+          <div class="track"><div id="progress-fill" style="width:0%;"></div></div>
+          <div class="track-label"><span id="progress-count">0</span> / <%= totalLectures %> lectures complete</div>
+        </div>
+
+        <% course.sections.forEach((section, sIdx) => { %>
+          <div>
+            <div class="folder-name"><%= section.title %></div>
+            <% section.lectures.forEach((lec, lIdx) => { %>
+              <div class="file<%= (sIdx === 0 && lIdx === 0) ? ' active' : '' %>"
+                   data-section="<%= sIdx %>" data-lecture="<%= lIdx %>"
+                   data-video="<%= lec.videoUrl %>"
+                   data-title="<%= lec.title %>"
+                   data-desc="<%= (lec.description || '').replace(/"/g,'&quot;') %>"
+                   data-section-title="<%= section.title %>">
+                <span class="fname">
+                  <% if (sIdx === 0 && lIdx === 0) { %><span class="rec-dot"></span><% } %>
+                  <%= lec.title %> <span class="ext">.mp4</span>
+                </span>
+                <span class="dur"><%= lec.duration %></span>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </aside>
+
+      <main class="player-pane">
+        <div class="video-shell">
+          <video id="video" controls>
+            <source id="video-source" src="<%= course.sections[0].lectures[0].videoUrl %>" type="video/mp4" />
+          </video>
+        </div>
+        <div class="player-info">
+          <div class="crumb" id="crumb"><%= course.sections[0].title %></div>
+          <h2 id="lecture-title"><%= course.sections[0].lectures[0].title %></h2>
+          <p id="lecture-desc"><%= course.sections[0].lectures[0].description || '' %></p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const files = document.querySelectorAll('.file');
+      const video = document.getElementById('video');
+      const source = document.getElementById('video-source');
+      const crumb = document.getElementById('crumb');
+      const titleEl = document.getElementById('lecture-title');
+      const descEl = document.getElementById('lecture-desc');
+      const progressFill = document.getElementById('progress-fill');
+      const progressCount = document.getElementById('progress-count');
+      const totalLectures = <%= totalLectures %>;
+      const completed = new Set();
+
+      function updateProgress() {
+        const pct = totalLectures ? Math.round((completed.size / totalLectures) * 100) : 0;
+        progressFill.style.width = pct + '%';
+        progressCount.textContent = completed.size;
+      }
+
+      files.forEach(file => {
+        file.addEventListener('click', () => {
+          files.forEach(f => {
+            f.classList.remove('active');
+            f.querySelector('.rec-dot')?.remove();
+          });
+          file.classList.add('active');
+          const dot = document.createElement('span');
+          dot.className = 'rec-dot';
+          file.querySelector('.fname').prepend(dot);
+
+          source.src = file.dataset.video;
+          video.load();
+          crumb.textContent = file.dataset.sectionTitle;
+          titleEl.textContent = file.dataset.title;
+          descEl.textContent = file.dataset.desc;
+
+          completed.add(file.dataset.section + '-' + file.dataset.lecture);
+          updateProgress();
+        });
+      });
+
+      video.addEventListener('play', () => {
+        const active = document.querySelector('.file.active');
+        if (active) {
+          completed.add(active.dataset.section + '-' + active.dataset.lecture);
+          updateProgress();
+        }
+      }, { once: true });
+    </script>
+  </body>
+</html>

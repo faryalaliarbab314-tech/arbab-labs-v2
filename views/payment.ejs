@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout — <%= course.title %></title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lms.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <div class="pay-wrap">
+      <div class="crumb">
+        <a href="/courses/<%= course.slug %>">&larr; Back to course</a>
+      </div>
+
+      <div class="pay-card">
+        <div class="pay-summary">
+          <div>
+            <div class="name"><%= course.title %></div>
+            <div class="sub">Lifetime access · <%= course.category %></div>
+          </div>
+          <div class="amt">
+            <%= course.price === 0 ? 'Free' : '$' + course.price %>
+          </div>
+        </div>
+
+        <form action="/payment/<%= course.slug %>" method="POST">
+          <div class="field">
+            <label>Cardholder name</label>
+            <input
+              type="text"
+              name="cardName"
+              placeholder="Jane Doe"
+              required />
+          </div>
+          <div class="field">
+            <label>Card number</label>
+            <input
+              type="text"
+              name="cardNumber"
+              placeholder="4242 4242 4242 4242"
+              maxlength="19"
+              required />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Expiry</label>
+              <input
+                type="text"
+                name="expiry"
+                placeholder="MM/YY"
+                maxlength="5"
+                required />
+            </div>
+            <div class="field">
+              <label>CVV</label>
+              <input
+                type="text"
+                name="cvv"
+                placeholder="123"
+                maxlength="4"
+                required />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-block"
+            style="justify-content: center; margin-top: var(--space-2)">
+            Pay <%= course.price === 0 ? '$0.00' : '$' + course.price.toFixed(2)
+            %> &amp; unlock course
+          </button>
+        </form>
+
+        <p class="secure-note">
+          This is a demo checkout — no real payment is processed yet.
+        </p>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

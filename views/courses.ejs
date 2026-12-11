@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Courses — Arbab Labs</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lms.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <div class="wrap">
+      <section style="padding: calc(2.5 * var(--leading)) 0 var(--leading)">
+        <span class="kicker">Full catalog</span>
+        <h1 style="font-size: clamp(32px, 4vw, 52px); line-height: calc(1.5 * var(--leading)); margin-left: -0.03em;">
+          Pick a path, or mix your own.
+        </h1>
+        <p class="copy" style="margin-top: calc(var(--leading) - 1cap); max-width: 58ch;">
+          Every course ships with graded projects and a verified certificate. Pick one below to see the full curriculum.
+        </p>
+      </section>
+
+      <section style="padding-bottom: calc(3 * var(--leading))">
+        <% if (!courses || courses.length === 0) { %>
+          <p class="copy">No courses published yet. Check back soon.</p>
+        <% } else { %>
+          <div class="course-grid">
+            <% courses.forEach(course => { %>
+              <a href="/courses/<%= course.slug %>" class="card course-card">
+                <%- include('partials/course-icon', { category: course.category }) %>
+                <span class="card-kicker"><%= course.category %></span>
+                <h3 class="card-title"><%= course.title %></h3>
+                <p class="card-body"><%= course.description %></p>
+                <p class="card-meta">
+                  <%= course.duration || '—' %> · <%= course.level || 'All levels' %>
+                  <% if (course.price === 0) { %> · <span style="color: var(--color-accent-700); font-weight: 600;">Free</span><% } else { %> · $<%= course.price %><% } %>
+                </p>
+              </a>
+            <% }) %>
+          </div>
+        <% } %>
+      </section>
+    </div>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

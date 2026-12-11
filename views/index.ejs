@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn with Arbabs — Learn by building</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+   <%- include('partials/navbar') %>
+
+    <div class="wrap">
+      <section
+        class="hero-grid"
+        style="padding: calc(4 * var(--leading)) 0 calc(3 * var(--leading))">
+        <div>
+          <h1
+            style="
+              font-size: clamp(42px, 5.2vw, 72px);
+              line-height: clamp(44.5px, 5.5vw, 76px);
+              margin-left: -0.058em;
+            ">
+            <span style="display: block">Structured courses. Real projects.</span>
+            <span style="display: block">Progress you can measure.</span>
+          </h1>
+          <p
+            class="copy"
+            style="
+              font-size: 17px;
+              max-width: 52ch;
+              margin-top: calc(1.5 * var(--leading));
+            ">
+            Arbab Labs is a learning platform for people who want to finish what
+            they start. Every course is broken into weekly milestones, graded
+            projects, and a certificate that verifies what you actually built.
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: var(--space-3);
+              flex-wrap: wrap;
+              margin-top: var(--leading);
+            ">
+
+            <a href="#courses" class="btn btn-ghost">Browse courses</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 380px; overflow: visible;">
+            <defs>
+              <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="var(--color-accent)" stop-opacity="0" />
+              </radialGradient>
+              <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" />
+              </filter>
+              <clipPath id="ringClip">
+                <circle cx="210" cy="210" r="150" />
+              </clipPath>
+            </defs>
+
+            <circle cx="210" cy="210" r="205" fill="url(#heroGlow)" />
+
+            <g filter="url(#softBlur)" opacity="0.9">
+              <circle cx="210" cy="210" r="150" fill="none" stroke="var(--color-accent)" stroke-width="3" />
+            </g>
+            <circle cx="210" cy="210" r="150" fill="none" stroke="var(--color-accent)" stroke-width="1.5" opacity="0.9" />
+
+            <g clip-path="url(#ringClip)">
+              <circle cx="210" cy="210" r="150" fill="var(--color-surface)" />
+              <g transform="translate(95,140)">
+                <rect x="0" y="0" width="230" height="150" rx="10" fill="var(--color-neutral-100)" stroke="var(--color-divider)" />
+                <circle cx="18" cy="18" r="5" fill="#f0625a" />
+                <circle cx="34" cy="18" r="5" fill="#f5c542" />
+                <circle cx="50" cy="18" r="5" fill="var(--color-accent)" />
+                <rect x="16" y="40" width="80" height="8" rx="4" fill="var(--color-accent)" opacity="0.85" />
+                <rect x="16" y="58" width="140" height="8" rx="4" fill="var(--color-text)" opacity="0.35" />
+                <rect x="16" y="76" width="110" height="8" rx="4" fill="var(--color-text)" opacity="0.35" />
+                <rect x="34" y="94" width="120" height="8" rx="4" fill="var(--color-accent)" opacity="0.6" />
+                <rect x="16" y="112" width="70" height="8" rx="4" fill="var(--color-text)" opacity="0.35" />
+              </g>
+            </g>
+
+            <g opacity="0.9">
+              <circle cx="70" cy="90" r="5" fill="var(--color-accent)" filter="url(#softBlur)" />
+              <circle cx="70" cy="90" r="2.5" fill="var(--color-accent)" />
+              <circle cx="345" cy="120" r="4" fill="var(--color-accent)" filter="url(#softBlur)" />
+              <circle cx="345" cy="120" r="2" fill="var(--color-accent)" />
+              <circle cx="60" cy="300" r="4" fill="var(--color-accent)" filter="url(#softBlur)" />
+              <circle cx="60" cy="300" r="2" fill="var(--color-accent)" />
+              <circle cx="360" cy="290" r="6" fill="var(--color-accent)" filter="url(#softBlur)" />
+              <circle cx="360" cy="290" r="3" fill="var(--color-accent)" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <hr class="hr" />
+
+      <section
+        style="padding: calc(2.5 * var(--leading)) 0"
+        aria-label="Arbab Labs, by the numbers">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            justify-content: space-between;
+            gap: calc(1.5 * var(--leading)) var(--leading);
+          ">
+          <div>
+            <p class="stat-num">42,000+</p>
+            <p class="stat-label">Active learners</p>
+          </div>
+          <div>
+            <p class="stat-num">180+</p>
+            <p class="stat-label">Courses across 12 subjects</p>
+          </div>
+          <div>
+            <p class="stat-num">87%</p>
+            <p class="stat-label">Course completion rate</p>
+          </div>
+          <div>
+            <p class="stat-num">15,000+</p>
+            <p class="stat-label">Certificates issued</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="hr" />
+
+      <section
+        id="features"
+        style="padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading))">
+        <span class="kicker">What you get</span>
+        <div class="feature">
+          <p class="f-num">01</p>
+          <h2 class="f-title">Structured learning paths</h2>
+          <p class="f-copy">
+            Courses are sequenced into paths with prerequisites tracked
+            automatically, so you always know what to take next.
+          </p>
+        </div>
+        <div class="feature">
+          <p class="f-num">02</p>
+          <h2 class="f-title">Graded projects, not quizzes</h2>
+          <p class="f-copy">
+            Each module ends with a project reviewed against a rubric, so a
+            passing grade means the work would hold up outside the course.
+          </p>
+        </div>
+        <div class="feature">
+          <p class="f-num">03</p>
+          <h2 class="f-title">Verified certificates</h2>
+          <p class="f-copy">
+            Every certificate carries a verification link, so an employer can
+            confirm it without emailing you first.
+          </p>
+        </div>
+      </section>
+
+      <section
+        style="
+          display: grid;
+          grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+          gap: var(--leading) clamp(24px, 5vw, 96px);
+          align-items: center;
+          padding: calc(2 * var(--leading)) 0 calc(3 * var(--leading));
+        ">
+        <div>
+          <span class="kicker">Progress tracking</span>
+          <h2 style="font-size: 32px; line-height: calc(1.5 * var(--leading))">
+            Your progress, always visible.
+          </h2>
+          <p
+            class="copy"
+            style="margin-top: calc(var(--leading) - 1cap); max-width: 48ch">
+            Every enrolled course tracks time spent, quiz scores, and milestones
+            completed. Nothing is marked done until you've actually done it.
+          </p>
+        </div>
+        <div
+          style="
+            border: 2px solid var(--color-divider);
+            padding: var(--space-6);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+          ">
+          <div class="progress-row">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                margin-bottom: 6px;
+              ">
+              <span
+                style="
+                  font-family: var(--font-heading);
+                  font-weight: var(--font-heading-weight);
+                "
+                >Full-Stack Web Development</span
+              >
+              <span
+                style="
+                  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+                "
+                >72%</span
+              >
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 72%"></div>
+            </div>
+          </div>
+          <div class="progress-row">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                margin-bottom: 6px;
+              ">
+              <span
+                style="
+                  font-family: var(--font-heading);
+                  font-weight: var(--font-heading-weight);
+                "
+                >Applied Machine Learning</span
+              >
+              <span
+                style="
+                  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+                "
+                >40%</span
+              >
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 40%"></div>
+            </div>
+          </div>
+          <div class="progress-row">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 14px;
+                margin-bottom: 6px;
+              ">
+              <span
+                style="
+                  font-family: var(--font-heading);
+                  font-weight: var(--font-heading-weight);
+                "
+                >SQL &amp; Data Analysis</span
+              >
+              <span
+                style="
+                  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+                "
+                >95%</span
+              >
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 95%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="hr" />
+
+      <section
+        id="courses"
+        style="padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading))">
+        <span class="kicker">Featured courses</span>
+        <h2
+          style="
+            font-size: 32px;
+            line-height: calc(1.5 * var(--leading));
+            margin-bottom: var(--leading);
+          ">
+          Pick a path, or mix your own.
+        </h2>
+
+        <div
+          style="
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            margin-bottom: var(--leading);
+          ">
+          <button type="button" class="tab-btn active" data-tab="all">
+            All courses
+          </button>
+          <button type="button" class="tab-btn" data-tab="engineering">
+            Engineering
+          </button>
+          <button type="button" class="tab-btn" data-tab="data">Data</button>
+          <button type="button" class="tab-btn" data-tab="cloud">Cloud</button>
+          <button type="button" class="tab-btn" data-tab="design">
+            Design
+          </button>
+        </div>
+
+        <div class="course-grid">
+      <a href="/courses/fullstack" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Engineering' }) %>
+    <span class="card-kicker">Engineering</span>
+    <h3 class="card-title">Full-Stack Web Development</h3>
+    <p class="card-body">
+        Build and ship a production web app with a React frontend and a Node backend.
+    </p>
+    <p class="card-meta">10 weeks · Beginner</p>
+</a>
+
+<a href="/courses/dsa" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Engineering' }) %>
+    <span class="card-kicker">Engineering</span>
+    <h3 class="card-title">Data Structures &amp; Algorithms</h3>
+    <p class="card-body">
+        The sixteen algorithms and data structures that show up in every technical interview.
+    </p>
+    <p class="card-meta">6 weeks · Intermediate</p>
+</a>
+
+<a href="/courses/machine-learning" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Data' }) %>
+    <span class="card-kicker">Data</span>
+    <h3 class="card-title">Applied Machine Learning</h3>
+    <p class="card-body">
+        Train, evaluate, and deploy models using scikit-learn and PyTorch.
+    </p>
+    <p class="card-meta">8 weeks · Intermediate</p>
+</a>
+
+<a href="/courses/sql-data-analysis" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Data' }) %>
+    <span class="card-kicker">Data</span>
+    <h3 class="card-title">SQL &amp; Data Analysis</h3>
+    <p class="card-body">
+        Query, join, and analyze real datasets using SQL and Pandas.
+    </p>
+    <p class="card-meta">4 weeks · Beginner</p>
+</a>
+
+<a href="/courses/aws-cloud" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Cloud' }) %>
+    <span class="card-kicker">Cloud</span>
+    <h3 class="card-title">Cloud Infrastructure with AWS</h3>
+    <p class="card-body">
+        Provision infrastructure, set up CI/CD, and deploy containers on AWS.
+    </p>
+    <p class="card-meta">6 weeks · Intermediate</p>
+</a>
+
+<a href="/courses/product-design" class="card course-card">
+    <%- include('partials/course-icon', { category: 'Design' }) %>
+    <span class="card-kicker">Design</span>
+    <h3 class="card-title">Product Design Fundamentals</h3>
+    <p class="card-body">
+        Wireframe, prototype, and test interfaces using Figma.
+    </p>
+    <p class="card-meta">5 weeks · Beginner</p>
+</a>
+</div>
+      </section>
+
+      <hr class="hr" />
+
+      <section
+        style="padding: calc(2.5 * var(--leading)) 0 calc(2 * var(--leading))">
+        <span class="kicker">Instructors</span>
+        <h2 style="font-size: 32px; line-height: calc(1.5 * var(--leading))">
+          Taught by people who've shipped this before.
+        </h2>
+        <p
+          class="copy"
+          style="margin-top: calc(var(--leading) - 1cap); max-width: 60ch">
+          Every course is built and taught by a working practitioner —
+          engineers, data scientists, and designers who still do the job outside
+          the classroom.
+        </p>
+      </section>
+
+      <section
+        style="padding: calc(2.5 * var(--leading)) 0 calc(3.5 * var(--leading));">
+        <figure>
+          <blockquote
+            style="
+              font-family: var(--font-heading);
+              font-weight: var(--font-heading-weight);
+              font-size: clamp(24px, 2.6vw, 34px);
+              line-height: calc(1.5 * var(--leading));
+              letter-spacing: -0.015em;
+              max-width: 32ch;
+              margin: 0;
+              text-indent: -0.496em;
+            ">
+            "Arbab Labs is the first course I've finished start to finish. The
+            weekly deadlines and graded projects made it feel like a job, not a
+            video I could pause forever."
+          </blockquote>
+          <figcaption
+            style="
+              font-size: 15.5px;
+              line-height: var(--leading);
+              color: color-mix(in srgb, var(--color-text) 70%, transparent);
+              margin: calc(2 * var(--leading) - 1cap) 0 0;
+              text-indent: -1.209em;
+            ">
+            — M. Reyes, Software Engineer
+          </figcaption>
+        </figure>
+      </section>
+
+      <hr class="hr" />
+
+      <section
+        id="pricing"
+        style="padding: calc(3 * var(--leading)) 0 calc(2.5 * var(--leading))">
+        <span class="kicker">Pricing</span>
+        <h2
+          style="
+            font-size: 32px;
+            line-height: calc(1.5 * var(--leading));
+            margin-bottom: var(--leading);
+          ">
+          Start free. Upgrade when you need to.
+        </h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+          ">
+          <div class="card">
+            <span class="card-kicker">Free</span>
+            <h3 class="card-title">$0</h3>
+            <p class="card-body">
+              Access to 20 introductory courses and the community forum. No
+              certificate.
+            </p>
+            <button type="button" class="btn btn-secondary btn-block">
+              Get started free
+            </button>
+          </div>
+          <div class="card" style="border: 2px solid var(--color-accent)">
+            <span class="tag tag-accent" style="margin-bottom: var(--space-2)"
+              >Recommended</span
+            >
+            <span class="card-kicker">Pro</span>
+            <h3 class="card-title">$29/mo</h3>
+            <p class="card-body">
+              All courses, graded projects, verified certificates, and the full
+              progress dashboard.
+            </p>
+            <button type="button" class="btn btn-primary btn-block">
+              Start Pro trial
+            </button>
+          </div>
+          <div class="card">
+            <span class="card-kicker">Team</span>
+            <h3 class="card-title">
+              $99/mo
+              <span
+                style="
+                  font-size: 14px;
+                  font-weight: 400;
+                  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+                "
+                >per 5 seats</span
+              >
+            </h3>
+            <p class="card-body">
+              Everything in Pro, plus team progress reports and centralized
+              billing.
+            </p>
+            <button type="button" class="btn btn-secondary btn-block">
+              Talk to sales
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="close-banner">
+      <div
+        class="wrap"
+        style="
+          padding-top: calc(3 * var(--leading));
+          padding-bottom: calc(3 * var(--leading));
+        ">
+        <h3
+          style="
+            font-size: clamp(34px, 4.2vw, 56px);
+            line-height: clamp(36px, 4.45vw, 59.4px);
+            margin-left: -0.058em;
+          ">
+          Your next course starts today.
+        </h3>
+        <div
+          style="
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            margin-top: calc(1.5 * var(--leading));
+          ">
+        </div>
+      </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

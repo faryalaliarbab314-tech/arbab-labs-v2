@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #f9f9f9; 
+            margin: 0; 
+            padding: 40px 20px; 
+        }
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+        }
+        .hero {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 { 
+            color: #d9381e; 
+            margin-top: 0; 
+        }
+        h2 { 
+            color: #444; 
+            margin-top: 30px;
+            margin-bottom: 15px; 
+        }
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .job-card {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .job-info h3 {
+            margin: 0 0 5px 0;
+            color: #222;
+        }
+        .job-details {
+            font-size: 14px;
+            color: #666;
+        }
+        .apply-btn {
+            background-color: #d9381e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .apply-btn:hover {
+            background-color: #b32b14;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Join Our Team</h1>
+            <p>We are always looking for passionate, talented individuals to help us build something great. Check out our open roles below.</p>
+        </div>
+
+        <h2>Open Positions</h2>
+        
+        <div class="job-list">
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Frontend Developer</h3>
+                    <div class="job-details">Engineering • Remote • Full-time</div>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Backend Engineer</h3>
+                    <div class="job-details">Engineering • On-site / Hybrid • Full-time</div>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>UI/UX Designer</h3>
+                    <div class="job-details">Design • Remote • Full-time</div>
+                </div>
+                <a href="#" class="apply-btn">Apply Now</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

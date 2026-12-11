@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help Center</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+        background-color: #f9f9f9;
+      }
+      header {
+        background-color: #d9381e;
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      header input {
+        width: 60%;
+        max-width: 500px;
+        padding: 12px;
+        border: none;
+        border-radius: 4px;
+        margin-top: 15px;
+        font-size: 16px;
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .faq-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+      .faq-card {
+        background: white;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .faq-card h3 {
+        color: #d9381e;
+        margin-top: 0;
+      }
+      a {
+        color: #d9381e;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>How can we help you?</h1>
+      <input type="text" placeholder="Search for answers..." />
+    </header>
+
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Getting Started</h3>
+          <p>
+            Learn how to set up your account and get started with our services
+            quickly.
+          </p>
+          <a href="#">Read articles &rarr;</a>
+        </div>
+        <div class="faq-card">
+          <h3>Account & Billing</h3>
+          <p>
+            Manage your payment options, subscription plans, and invoice
+            history.
+          </p>
+          <a href="#">Read articles &rarr;</a>
+        </div>
+        <div class="faq-card">
+          <h3>Troubleshooting</h3>
+          <p>
+            Find solutions to common issues and error messages you might
+            encounter.
+          </p>
+          <a href="#">Read articles &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

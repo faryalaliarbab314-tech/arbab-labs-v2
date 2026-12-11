@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f9f9f9;
+        margin: 0;
+        padding: 40px 20px;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      h1 {
+        color: #d9381e;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+      .blog-card {
+        background: white;
+        border-radius: 8px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .meta {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 10px;
+      }
+      .blog-card h2 {
+        font-size: 20px;
+        margin: 0 0 10px 0;
+        color: #222;
+      }
+      .blog-card p {
+        font-size: 14px;
+        color: #555;
+        flex-grow: 1;
+        margin-bottom: 20px;
+      }
+      .read-more {
+        color: #d9381e;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      .read-more:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Latest Articles</h1>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div>
+            <div class="meta">August 12, 2026 • Product Updates</div>
+            <h2>Introducing Our New Dashboard Features</h2>
+            <p>
+              Discover how our latest updates simplify project management and
+              help team productivity thrive.
+            </p>
+          </div>
+          <a href="#" class="read-more">Read article &rarr;</a>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <div class="meta">August 5, 2026 • Security</div>
+            <h2>5 Best Practices for Data Protection</h2>
+            <p>
+              Learn essential strategies to safeguard user information and build
+              a secure digital infrastructure.
+            </p>
+          </div>
+          <a href="#" class="read-more">Read article &rarr;</a>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <div class="meta">July 28, 2026 • Guides</div>
+            <h2>How to Get Started with Our API</h2>
+            <p>
+              A step-by-step developer guide on integrating our API into your
+              existing applications seamlessy.
+            </p>
+          </div>
+          <a href="#" class="read-more">Read article &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </body>
+</html>

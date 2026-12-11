@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= course.title %> — Arbab Labs</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lms.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+
+    <div class="wrap">
+      <section class="details-hero">
+        <div>
+          <div class="crumb"><a href="/courses">Courses</a> / <%= course.category %></div>
+          <h1><%= course.title %></h1>
+          <p class="copy" style="margin-top: var(--space-4); max-width: 58ch;"><%= course.description %></p>
+
+          <div class="details-stats">
+            <div class="details-stat"><b><%= course.rating %> ★</b><span>Rating</span></div>
+            <div class="details-stat"><b><%= course.totalStudents %></b><span>Students</span></div>
+            <div class="details-stat"><b><%= totalLectures %></b><span>Lectures</span></div>
+            <div class="details-stat"><b><%= course.duration || '—' %></b><span>Duration</span></div>
+            <div class="details-stat"><b><%= course.level %></b><span>Level</span></div>
+          </div>
+
+          <p class="details-instructor">Created by <b><%= course.instructor %></b> · <%= course.language %></p>
+        </div>
+
+        <div class="buybox">
+          <div class="thumb">
+            <% if (course.thumbnail && course.thumbnail.url) { %>
+              <img src="<%= course.thumbnail.url %>" alt="<%= course.title %>" />
+            <% } else { %>
+              <span>No thumbnail</span>
+            <% } %>
+          </div>
+
+          <div class="price <%= course.price === 0 ? 'free' : '' %>">
+            <%= course.price === 0 ? 'Free' : '$' + course.price %>
+          </div>
+          <p class="price-sub">One-time payment · lifetime access</p>
+
+          <% if (isEnrolled) { %>
+            <a href="/learn/<%= course.slug %>" class="btn btn-primary btn-block" style="justify-content: center;">Go to course</a>
+          <% } else if (typeof user !== 'undefined' && user) { %>
+            <form action="/courses/<%= course.slug %>/enroll" method="POST">
+              <button type="submit" class="btn btn-primary btn-block" style="justify-content: center;">
+                <%= course.price === 0 ? 'Enroll for free' : 'Enroll now' %>
+              </button>
+            </form>
+          <% } else { %>
+            <a href="/login?next=/courses/<%= course.slug %>" class="btn btn-primary btn-block" style="justify-content: center;">Log in to enroll</a>
+          <% } %>
+
+          <div class="includes">
+            <div><span>+</span> <%= totalLectures %> on-demand lectures</div>
+            <div><span>+</span> Full lifetime access</div>
+            <% if (course.certificate) { %><div><span>+</span> Certificate of completion</div><% } %>
+            <div><span>+</span> Access on mobile and desktop</div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="hr" />
+
+      <% if (course.whatYouWillLearn && course.whatYouWillLearn.length) { %>
+      <section style="padding: calc(2 * var(--leading)) 0">
+        <span class="kicker">What you'll learn</span>
+        <ul class="check-list">
+          <% course.whatYouWillLearn.forEach(item => { %>
+            <li><%= item %></li>
+          <% }) %>
+        </ul>
+      </section>
+      <hr class="hr" />
+      <% } %>
+
+      <section style="padding: calc(2 * var(--leading)) 0">
+        <span class="kicker">Course content</span>
+        <p class="copy" style="margin-bottom: var(--space-4);">
+          <%= course.sections ? course.sections.length : 0 %> sections · <%= totalLectures %> lectures
+        </p>
+
+        <div class="curriculum">
+          <% (course.sections || []).forEach(section => { %>
+            <div class="curriculum-section">
+              <div class="curriculum-head">
+                <span><%= section.title %></span>
+                <span class="count"><%= section.lectures.length %> lectures</span>
+              </div>
+              <% section.lectures.forEach(lec => { %>
+                <div class="lecture-row">
+                  <span class="name"><%= lec.title %><% if (lec.isFree) { %><span class="free-tag">Preview</span><% } %></span>
+                  <span><%= lec.duration %></span>
+                </div>
+              <% }) %>
+            </div>
+          <% }) %>
+        </div>
+      </section>
+
+      <% if (course.requirements && course.requirements.length) { %>
+      <hr class="hr" />
+      <section style="padding: calc(2 * var(--leading)) 0 calc(3 * var(--leading))">
+        <span class="kicker">Requirements</span>
+        <ul class="check-list">
+          <% course.requirements.forEach(req => { %>
+            <li><%= req %></li>
+          <% }) %>
+        </ul>
+      </section>
+      <% } %>
+    </div>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

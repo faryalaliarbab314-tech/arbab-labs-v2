@@ -1,0 +1,43 @@
+<nav class="nav">
+  <span class="nav-brand">
+    Arbab Labs
+  </span>
+
+  <div class="nav-links">
+
+    <a href="/courses">
+      Courses
+    </a>
+
+    <a href="/#features">
+      Features
+    </a>
+
+    <a href="/#pricing">
+      Pricing
+    </a>
+
+    <% if (typeof user !== 'undefined' && user) { %>
+
+    <span>
+        Hi, <%= user.username %>
+    </span>
+
+    <a href="/logout" class="btn btn-primary" style="color: white;">
+        Logout
+    </a>
+
+    <% } else { %>
+
+    <a href="/login">
+        Log in
+    </a>
+
+    <a href="/signup" class="btn btn-primary" style="color: white;" >
+        Start free
+    </a>
+
+    <% } %>
+
+  </div>
+</nav>
