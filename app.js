@@ -15,22 +15,23 @@ const User = require("./models/User");
 
 require("./config/passport");
 
-// MongoDB Connection
-main()
-  .then(() => {
-    console.log("MongoDB connected");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
-
+// MongoDB Atlas Connection
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/test");
+  if (!process.env.MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable is missing");
+  }
+
+  await mongoose.connect(process.env.MONGODB_URI);
+
+  console.log("MongoDB Atlas connected successfully");
 }
+
+main().catch((err) => {
+  console.error("MongoDB connection failed:", err);
+});
 
 // View Engine
 app.set("views", path.join(__dirname, "views"));
-
 app.set("view engine", "ejs");
 
 // Static Files
@@ -46,38 +47,32 @@ app.use(
 // Session Setup
 app.use(
   session({
-    secret: "mysecretkey",
-
+    secret: process.env.SESSION_SECRET || "mysecretkey",
     resave: false,
-
     saveUninitialized: false,
   }),
 );
 
 // Passport Setup
 app.use(passport.initialize());
-
 app.use(passport.session());
 
-// Make the logged-in user available to every view without passing it
-// manually each time (so partials/navbar.ejs can just check `user`)
+// Make logged-in user available to every view
 app.use((req, res, next) => {
   res.locals.user = req.user || null;
   next();
 });
 
-// ---------------------------------------------------------------------------
-// Small helper: require the user to be logged in before continuing
-// ---------------------------------------------------------------------------
+// Require login
 function requireLogin(req, res, next) {
   if (req.isAuthenticated()) return next();
   res.redirect("/login?next=" + encodeURIComponent(req.originalUrl));
 }
 
-// Small helper: total lecture count for a course document
+// Total lecture count
 function countLectures(course) {
   return (course.sections || []).reduce(
-    (sum, section) => sum + section.lectures.length,
+    (sum, section) => sum + (section.lectures || []).length,
     0,
   );
 }
@@ -97,6 +92,7 @@ app.get("/signup", (req, res) => {
 
   res.render("signup");
 });
+
 // SIGNUP POST
 app.post("/signup", async (req, res, next) => {
   try {
@@ -112,17 +108,12 @@ app.post("/signup", async (req, res, next) => {
 
     const user = await User.create({
       username,
-
       email,
-
       password: hashedPassword,
     });
 
-    // Automatically login user
-
     req.login(user, (err) => {
       if (err) return next(err);
-
       res.redirect("/");
     });
   } catch (err) {
@@ -140,8 +131,6 @@ app.get("/login", (req, res) => {
 });
 
 // LOGIN POST
-// NOTE: if a ?next= param was carried through, send the user back there
-// after a successful login instead of always going home.
 app.post("/login", (req, res, next) => {
   passport.authenticate("local", (err, user, info) => {
     if (err) return next(err);
@@ -149,6 +138,7 @@ app.post("/login", (req, res, next) => {
 
     req.login(user, (err) => {
       if (err) return next(err);
+
       const next_ = req.body.next || req.query.next || "/";
       res.redirect(next_);
     });
@@ -158,140 +148,148 @@ app.post("/login", (req, res, next) => {
 // LOGOUT
 app.get("/logout", (req, res, next) => {
   req.logout(function (err) {
-    if (err) {
-      return next(err);
-    }
+    if (err) return next(err);
 
     req.session.destroy(function (err) {
-      if (err) {
-        return next(err);
-      }
+      if (err) return next(err);
 
       res.clearCookie("connect.sid");
-
       res.redirect("/");
     });
   });
 });
 
-app.get("/helpcenter", (req, res) => {
-  res.render("help.ejs");
+// STATIC PAGES
+app.get("/helpcenter", (req, res) => res.render("help.ejs"));
+app.get("/contact", (req, res) => res.render("contact.ejs"));
+app.get("/privacy", (req, res) => res.render("privacy.ejs"));
+app.get("/terms", (req, res) => res.render("terms.ejs"));
+app.get("/about", (req, res) => res.render("about.ejs"));
+app.get("/blog", (req, res) => res.render("blog.ejs"));
+app.get("/careers", (req, res) => res.render("career.ejs"));
+
+// COURSES — LISTING
+app.get("/courses", async (req, res, next) => {
+  try {
+    await mongoose.connection.asPromise();
+
+    const courses = await Course.find({});
+    res.render("courses.ejs", { courses });
+  } catch (err) {
+    next(err);
+  }
 });
 
-app.get("/contact", (req, res) => {
-  res.render("contact.ejs");
+// COURSE DETAILS
+app.get("/courses/:slug", async (req, res, next) => {
+  try {
+    const course = await Course.findOne({ slug: req.params.slug });
+    if (!course) return res.status(404).send("Course not found");
+
+    let isEnrolled = false;
+
+    if (req.user) {
+      isEnrolled = req.user.enrolledCourses.some(
+        (e) => e.course && e.course.toString() === course._id.toString(),
+      );
+    }
+
+    res.render("course-details.ejs", {
+      course,
+      isEnrolled,
+      totalLectures: countLectures(course),
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
-app.get("/privacy", (req, res) => {
-  res.render("privacy.ejs");
+// ENROLL
+app.post("/courses/:slug/enroll", requireLogin, async (req, res, next) => {
+  try {
+    const course = await Course.findOne({ slug: req.params.slug });
+    if (!course) return res.status(404).send("Course not found");
+
+    res.redirect("/payment/" + course.slug);
+  } catch (err) {
+    next(err);
+  }
 });
 
-app.get("/terms", (req, res) => {
-  res.render("terms.ejs");
+// PAYMENT PAGE
+app.get("/payment/:slug", requireLogin, async (req, res, next) => {
+  try {
+    const course = await Course.findOne({ slug: req.params.slug });
+    if (!course) return res.status(404).send("Course not found");
+
+    res.render("payment.ejs", { course });
+  } catch (err) {
+    next(err);
+  }
 });
 
-app.get("/about", (req, res) => {
-  res.render("about.ejs");
-});
+// PAYMENT SUBMISSION
+app.post("/payment/:slug", requireLogin, async (req, res, next) => {
+  try {
+    const course = await Course.findOne({ slug: req.params.slug });
+    if (!course) return res.status(404).send("Course not found");
 
-app.get("/blog", (req, res) => {
-  res.render("blog.ejs");
-});
-
-app.get("/careers", (req, res) => {
-  res.render("career.ejs");
-});
-
-// ---------------------------------------------------------------------------
-// COURSES — listing
-// ---------------------------------------------------------------------------
-app.get("/courses", async (req, res) => {
-  const courses = await Course.find({});
-  res.render("courses.ejs", { courses });
-});
-
-// ---------------------------------------------------------------------------
-// COURSE DETAILS — click a course card to land here, shows Enroll button
-// ---------------------------------------------------------------------------
-app.get("/courses/:slug", async (req, res) => {
-  const course = await Course.findOne({ slug: req.params.slug });
-  if (!course) return res.status(404).send("Course not found");
-
-  let isEnrolled = false;
-  if (req.user) {
-    isEnrolled = req.user.enrolledCourses.some(
+    const alreadyEnrolled = req.user.enrolledCourses.some(
       (e) => e.course && e.course.toString() === course._id.toString(),
     );
+
+    if (!alreadyEnrolled) {
+      await User.findByIdAndUpdate(req.user._id, {
+        $push: { enrolledCourses: { course: course._id } },
+      });
+
+      course.totalStudents = (course.totalStudents || 0) + 1;
+      await course.save();
+    }
+
+    res.redirect("/learn/" + course.slug);
+  } catch (err) {
+    next(err);
   }
-
-  res.render("course-details.ejs", {
-    course,
-    isEnrolled,
-    totalLectures: countLectures(course),
-  });
 });
 
-// Enroll click -> sends the user to the payment page for this course
-app.post("/courses/:slug/enroll", requireLogin, async (req, res) => {
-  const course = await Course.findOne({ slug: req.params.slug });
-  if (!course) return res.status(404).send("Course not found");
-  res.redirect("/payment/" + course.slug);
-});
+// LEARN PAGE
+app.get("/learn/:slug", requireLogin, async (req, res, next) => {
+  try {
+    const course = await Course.findOne({ slug: req.params.slug });
+    if (!course) return res.status(404).send("Course not found");
 
-// ---------------------------------------------------------------------------
-// PAYMENT — dummy checkout page (no real gateway wired up yet)
-// ---------------------------------------------------------------------------
-app.get("/payment/:slug", requireLogin, async (req, res) => {
-  const course = await Course.findOne({ slug: req.params.slug });
-  if (!course) return res.status(404).send("Course not found");
-  res.render("payment.ejs", { course });
-});
+    const isEnrolled = req.user.enrolledCourses.some(
+      (e) => e.course && e.course.toString() === course._id.toString(),
+    );
 
-// Submitting the payment form "completes" the purchase and unlocks the course
-app.post("/payment/:slug", requireLogin, async (req, res) => {
-  const course = await Course.findOne({ slug: req.params.slug });
-  if (!course) return res.status(404).send("Course not found");
+    if (!isEnrolled) {
+      return res.redirect("/courses/" + course.slug);
+    }
 
-  const alreadyEnrolled = req.user.enrolledCourses.some(
-    (e) => e.course && e.course.toString() === course._id.toString(),
-  );
-
-  if (!alreadyEnrolled) {
-    // TODO: swap this block for a real payment gateway (Stripe, etc.)
-    // once you're ready — right now any submitted card just "succeeds".
-    await User.findByIdAndUpdate(req.user._id, {
-      $push: { enrolledCourses: { course: course._id } },
+    res.render("learn.ejs", {
+      course,
+      totalLectures: countLectures(course),
     });
-
-    course.totalStudents = (course.totalStudents || 0) + 1;
-    await course.save();
+  } catch (err) {
+    next(err);
   }
-
-  res.redirect("/learn/" + course.slug);
 });
 
-// ---------------------------------------------------------------------------
-// LEARN — the actual course player, only reachable once enrolled
-// ---------------------------------------------------------------------------
-app.get("/learn/:slug", requireLogin, async (req, res) => {
-  const course = await Course.findOne({ slug: req.params.slug });
-  if (!course) return res.status(404).send("Course not found");
+// ERROR HANDLER
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send("Something went wrong. Please try again later.");
+});
 
-  const isEnrolled = req.user.enrolledCourses.some(
-    (e) => e.course && e.course.toString() === course._id.toString(),
-  );
+// Export Express app for Vercel
+module.exports = app;
 
-  if (!isEnrolled) {
-    return res.redirect("/courses/" + course.slug);
-  }
+// Local development server
+if (require.main === module) {
+  const PORT = process.env.PORT || 8000;
 
-  res.render("learn.ejs", {
-    course,
-    totalLectures: countLectures(course),
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
-});
-
-// SERVER START
-app.listen(8000, () => {
-  console.log("Server running on port 8000");
-});
+}
